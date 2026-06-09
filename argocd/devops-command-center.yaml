@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: devops-command-center
+  namespace: argocd
+
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/atishayjainsdbct/devops-command-center.git
+    targetRevision: main
+    path: helm/devops-command-center
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: devops-command-center
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+
+    syncOptions:
+      - CreateNamespace=true
